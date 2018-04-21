@@ -27,7 +27,7 @@ If you manage multiple unrelated AdWords accounts, then you need to build OAuth2
   <add key="OAuth2Mode" value="APPLICATION" />
   ```
 
-1. At runtime, prompt the user to authorize your application, as follows:
+2. At runtime, prompt the user to authorize your application, as follows:
 
   ```C#
   public class ConsoleExample {

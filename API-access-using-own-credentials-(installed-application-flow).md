@@ -8,10 +8,10 @@ Follow the steps for [Google Ads API](https://developers.google.com/adwords/api/
 
 #### Adding OAuth2 support for your application (single login)
 
-If your application manages only one Advertiser account (or a hierarchy of Advertiser accounts all linked under a single master MCC), then you don’t need to build OAuth2 flow into your application. You can instead run the `GenerateOAuthToken` application as follows:
+If your application manages only one Advertiser account (or a hierarchy of Advertiser accounts all linked under a single master manager account), then you don’t need to build OAuth2 flow into your application. You can instead run the `AuthenticateInStandaloneApplication` example as follows:
 
-1. Download the GenerateOAuthToken application from GitHub. 
-2. Unzip the folder and run GenerateOAuthToken.exe.
+1. Download the code examples from GitHub release. 
+2. Unzip the folder and run Authentication\AuthenticateInStandaloneApplication example.
 3. Follow the instructions to generate necessary configuration.
 
 #### Adding OAuth2 support for your application (multiple logins)

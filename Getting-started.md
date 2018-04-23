@@ -27,7 +27,6 @@ We provide a `Services` class that enumerates all the supported API versions and
 Google Ads API uses OAuth2 as authentication mechanism. Refer to one of the following wiki articles depending on your use case.
 - [API access on behalf of your clients (web-flow)](/googleads/google-ads-dotnet/wiki/API-access-on-behalf-of-your-clients-(web-flow))
 - [API access using own credentials (installed-application-flow)](/googleads/google-ads-dotnet/wiki/API-access-using-own-credentials-(installed-application-flow))
-- [API access using own credentials (server-to-server-flow)](/googleads/google-ads-dotnet/wiki/API-access-using-own-credentials-(server-to-server-flow))
 
 # Configuring the Ads user instance at runtime.
 

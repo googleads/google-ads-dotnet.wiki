@@ -2,7 +2,14 @@ This guide will walk you through how to setup OAuth2 for API access on behalf of
 
 ### Step 1 - Creating OAuth2 credentials
 
-Follow the steps for [Google Ads API](https://developers.google.com/adwords/api/docs/guides/authentication#webapp) to generate a **client ID and secret**, then come back to this page.
+Follow the steps to
+[configure a Google API Console project for the Google Ads API](https://developers.google.com/google-ads/api/docs/oauth/cloud-project).
+
+:star: **IMPORTANT:** The example below requires that you register the following as one of the
+**Authorized redirect URIs** in your project:
+
+    http://localhost/authorize
+    http://127.0.0.1/authorize
 
 ### Step 2 - Setting up the client library
 

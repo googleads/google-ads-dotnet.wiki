@@ -117,11 +117,11 @@ Finally, include new configuration file in your project. Change the properties o
 
 Now build and run your project. Your application will start picking up values from the new configuration file.
 
-## Configuring using an IConfigurationRoot
+# Configuring using a custom JSON file
 
 You may use an [`IConfigurationRoot`](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.configuration.iconfigurationroot?view=aspnetcore-2.0) instance to configure the client library. A typical example using JSON would look like follows:
 
-### Create a JSON file
+## Create a JSON file
 
 Create a JSON file named `GoogleAdsApi.json` that has similar structure as the App.config file.
 
@@ -143,7 +143,7 @@ Create a JSON file named `GoogleAdsApi.json` that has similar structure as the A
 }
 ```
 
-### Load the configuration
+## Load the configuration
 
 Next, load the json file into an `IConfigurationRoot`.
 
@@ -151,19 +151,43 @@ Next, load the json file into an `IConfigurationRoot`.
 ConfigurationBuilder builder = new ConfigurationBuilder()
     .SetBasePath(Directory.GetCurrentDirectory())
     .AddJsonFile("GoogleAdsApi.json");
-IConfiguration configRoot = builder.Build();
+IConfigurationRoot configRoot = builder.Build();
 
 GoogleAdsConfig config = new GoogleAdsConfig(configRoot);
-GoogleAdsClient client = new GoogleAdsClinet(config);
+GoogleAdsClient client = new GoogleAdsClient(config);
 ```
 
-See [the ASP.NET Core guide](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/index?view=aspnetcore-2.1&tabs=basicconfiguration) for more examples and usage.
+# Configuring using settings.json
 
-## Configuring the library at runtime.
+The process here is similar to using a custom JSON, except that the keys should be in a section named "GoogleAdsApi", like this:
+
+```js
+{
+  "GoogleAdsApi": {
+    "DeveloperToken": "******",
+    "OAuth2Mode": "APPLICATION",
+    "OAuth2ClientId": "******.apps.googleusercontent.com",
+    "OAuth2ClientSecret": "******",
+    "OAuth2RefreshToken": "******",
+    ...
+  }
+  // More settings...
+}
+```
+
+Next, you can use the `IConfiguration` instance in your page as follows:
+
+```c#
+IConfigurationSection section = Configuration.GetSection("GoogleAdsApi");
+GoogleAdsConfig config = new GoogleAdsConfig(section);
+GoogleAdsClient client = new GoogleAdsClient(config);
+```
+
+# Configuring the library at runtime.
 
 You may also initialize the `GoogleAdsClient` at runtime, as shown below:
 
-### Example 1: Initialize the configuration at runtime.
+## Example 1: Initialize the configuration at runtime.
 
 ```c#
 GoogleAdsConfig config = new GoogleAdsConfig() {
@@ -177,7 +201,7 @@ GoogleAdsConfig config = new GoogleAdsConfig() {
 GoogleAdsClient client = new GoogleAdsClient(config);
 ```
 
-### Example 2: Load from App.config, but override a setting.
+## Example 2: Load from App.config, but override a setting.
 
 ```c#
 GoogleAdsClient client = new GoogleAdsClient(config);

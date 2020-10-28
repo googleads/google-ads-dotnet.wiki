@@ -9,4 +9,4 @@ For help with your OAuth credentials, choose one of the following guides:
 
 Other useful links:
 
-* [Releases](https://github.com/googleads/google-ads-php/releases)
+* [Releases](https://github.com/googleads/google-ads-dotnet/releases)

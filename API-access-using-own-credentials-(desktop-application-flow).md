@@ -1,4 +1,4 @@
-This guide will walk you through how to setup OAuth2 for API access using your own credentials using [installed application flow](https://developers.google.com/identity/protocols/OAuth2#installed). These steps only need to be done once, unless you revoke, delete, or need to change the allowed scopes for your OAuth2 credentials.
+This guide will walk you through how to setup OAuth2 for API access using your own credentials using [desktop application flow](https://developers.google.com/identity/protocols/OAuth2#installed). These steps only need to be done once, unless you revoke, delete, or need to change the allowed scopes for your OAuth2 credentials.
 
 ### Step 1 - Creating OAuth2 credentials
 
@@ -9,10 +9,10 @@ Follow the steps to
 
 #### Adding OAuth2 support for your application (single login)
 
-If your application manages only one Advertiser account (or a hierarchy of Advertiser accounts all linked under a single master manager account), then you don’t need to build OAuth2 flow into your application. You can instead run the `AuthenticateInStandaloneApplication` example as follows:
+If your application manages only one Advertiser account (or a hierarchy of Advertiser accounts all linked under a single master manager account), then you don’t need to build OAuth2 flow into your application. You can instead run the `AuthenticateInDesktopApplication` example as follows:
 
 1. Download the code examples from GitHub release. 
-2. Unzip the folder and run Authentication\AuthenticateInStandaloneApplication example.
+2. Unzip the folder and run Authentication\AuthenticateInDesktopApplication example.
 3. Follow the instructions to generate necessary configuration.
 
 #### Adding OAuth2 support for your application (multiple logins)
